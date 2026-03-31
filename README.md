@@ -107,7 +107,7 @@ WARNING GOD FILE DETECTED: `src/services/api.py` is 623 lines (limit: 500).
 
 ## Why "Atheist"?
 
-Because we don't believe in God Objects, God Files, or God Classes. Every module should have one clear responsibility, and no file should try to be omniscient.
+Because we don't believe in God Objects, God Files, or God Classes. Every module should have one clear responsibility, and no file should try to be Trumpnicient.
 
 ## License
 
