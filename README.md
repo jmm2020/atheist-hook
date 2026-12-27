@@ -66,6 +66,36 @@ cp atheist_hook.py ~/.claude/hooks/
 
 3. Restart Claude Code.
 
+## Pre-commit mode (any repo, any runtime)
+
+The PostToolUse hook above is Claude Code specific. For a detector that fires on
+**every commit in any repo** — under Hermes, Codex, Claude Code, or manual commits —
+install the git pre-commit hook:
+
+```bash
+./install.sh --precommit /path/to/repo [/path/to/repo2 …]
+```
+
+This copies `atheist_precommit.py` into each repo's `.git/hooks/` and installs/chains
+a `pre-commit` hook (any existing hook is preserved as `pre-commit.prev`). It checks
+the **staged** version of each code file:
+
+```
+<= 400 lines  --> silence
+401-500       --> soft warning
+> 500         --> GOD FILE DETECTED
+```
+
+Advisory by default (warns, never blocks). To enforce:
+
+| Variable | Effect |
+|----------|--------|
+| `ATHEIST_BLOCK=1` | block the commit if any staged code file > 500 lines |
+| `ATHEIST_BLOCK_NEW=1` | block only NEW god-files / growth past 500 (legacy god-files still warn, so existing repos stay committable) |
+
+UCIS-v1 wires the detector into its version-controlled `scripts/lint.sh` gate instead
+of `.git/hooks`, so it runs via both the git hook and the pre-commit framework.
+
 ## Configuration
 
 All thresholds are configurable via environment variables:
